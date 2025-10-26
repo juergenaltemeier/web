@@ -1,0 +1,76 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: Season 07 Update
+        - heading "Neon Rally Pong" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Zero-gravity rallies for two daring pilots
+      - generic [ref=e9]:
+        - generic [ref=e10]:
+          - text: Power-ups armed
+          - generic [ref=e11]: 12+
+        - generic [ref=e12]:
+          - text: Hazards live
+          - generic [ref=e13]: Dynamic field
+        - generic [ref=e14]:
+          - text: Campaign
+          - generic [ref=e15]: Ladder incoming
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - heading "Launch Briefing" [level=2] [ref=e18]
+        - list [ref=e19]:
+          - listitem [ref=e20]: Select a difficulty flight plan.
+          - listitem [ref=e21]: Tune your cockpit audio.
+          - listitem [ref=e22]: Review controls & power events.
+          - listitem [ref=e23]:
+            - text: Hit
+            - strong [ref=e24]: Start
+            - text: and boost into orbit.
+      - generic [ref=e25]:
+        - heading "Difficulty" [level=2] [ref=e26]
+        - generic [ref=e27]: Flight plan
+        - combobox "Flight plan" [ref=e28] [cursor=pointer]:
+          - option "Rookie Cadet" [selected]
+          - option "Veteran Pilot"
+          - option "Legend Commander"
+        - paragraph [ref=e29]: Balanced drift lanes with relaxed events.
+      - generic [ref=e30]:
+        - heading "Sound" [level=2] [ref=e31]
+        - generic [ref=e32]: Control Room Mix
+        - slider "Control Room Mix" [ref=e33]: "0"
+        - paragraph [ref=e34]: Adjust again mid-match from the HUD.
+    - generic [ref=e35]:
+      - heading "Cockpit Controls" [level=2] [ref=e36]
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: W
+            - generic [ref=e41]: S
+          - paragraph [ref=e42]: Player 1 vertical thrust
+        - generic [ref=e43]:
+          - generic [ref=e44]:
+            - generic [ref=e45]: A
+            - generic [ref=e46]: D
+          - paragraph [ref=e47]: Player 1 drift & power dash
+        - paragraph [ref=e52]: Player 2 vertical thrusters
+        - paragraph [ref=e57]: Player 2 drift & power dash
+    - generic [ref=e58]:
+      - button "Start Match" [ref=e59] [cursor=pointer]
+      - button "View Leaderboard" [ref=e60] [cursor=pointer]
+    - paragraph [ref=e61]: "Tip: Campaign ladder unlocks shortly—train here and log those perfect rallies."
+  - generic [ref=e66] [cursor=pointer]:
+    - button "Open Next.js Dev Tools" [ref=e67]:
+      - img [ref=e68]
+    - generic [ref=e71]:
+      - button "Open issues overlay" [ref=e72]:
+        - generic [ref=e73]:
+          - generic [ref=e74]: "0"
+          - generic [ref=e75]: "1"
+        - generic [ref=e76]: Issue
+      - button "Collapse issues badge" [ref=e77]:
+        - img [ref=e78]
+  - alert [ref=e80]
+```

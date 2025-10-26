@@ -1,0 +1,202 @@
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Spaceship arena background">
+  <defs>
+    <!-- Space/Nebula -->
+    <radialGradient id="gNebula" cx="35%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#1b2d6b"/>
+      <stop offset="35%" stop-color="#0b163b"/>
+      <stop offset="60%" stop-color="#06102a"/>
+      <stop offset="100%" stop-color="#050914"/>
+    </radialGradient>
+
+    <!-- Planet gradients -->
+    <radialGradient id="gPlanet1" cx="35%" cy="35%">
+      <stop offset="0%" stop-color="#8fffd9"/>
+      <stop offset="60%" stop-color="#3fe0ff"/>
+      <stop offset="100%" stop-color="#0a2a4a"/>
+    </radialGradient>
+    <radialGradient id="gPlanet2" cx="65%" cy="45%">
+      <stop offset="0%" stop-color="#ffd18f"/>
+      <stop offset="60%" stop-color="#ff6b3f"/>
+      <stop offset="100%" stop-color="#42110a"/>
+    </radialGradient>
+
+    <!-- Neon stroke glow -->
+    <filter id="fGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft outer bloom -->
+    <filter id="fSoft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+
+    <!-- Subtle scanlines -->
+    <pattern id="pScan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="4" height="1" fill="rgba(255,255,255,0.03)"/>
+    </pattern>
+
+    <!-- Hex pattern for arena floor -->
+    <pattern id="pHex" width="40" height="34.641" patternUnits="userSpaceOnUse" patternTransform="translate(0,0)">
+      <!-- 34.641 = 40 * sqrt(3)/2 for hex height -->
+      <g stroke="#27cfff" stroke-opacity="0.12" fill="none" stroke-width="1">
+        <polygon points="20,0 40,8.66 40,25.98 20,34.64 0,25.98 0,8.66"/>
+      </g>
+    </pattern>
+
+    <!-- Twinkle animation definition -->
+    <style>
+      .twinkle-1 { animation: tw1 3.4s ease-in-out infinite; }
+      .twinkle-2 { animation: tw2 4.8s ease-in-out infinite; }
+      .twinkle-3 { animation: tw3 6.2s ease-in-out infinite; }
+      @keyframes tw1 { 0%,100% { opacity:.2 } 50% { opacity:.9 } }
+      @keyframes tw2 { 0%,100% { opacity:.15 } 50% { opacity:.7 } }
+      @keyframes tw3 { 0%,100% { opacity:.1 } 50% { opacity:.6 } }
+
+      /* Gentle rotation for beacon ring */
+      .spin-slow { transform-origin: 960px 540px; animation: spin 24s linear infinite; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      /* Pulse for spawn pads */
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse { 0%,100% { opacity:.45 } 50% { opacity:1 } }
+
+      /* Flicker for UI text */
+      .flicker { animation: flicker 5s steps(60,end) infinite; }
+      @keyframes flicker { 0%,97%,100% { opacity:1 } 98% { opacity:.3 } 99%{opacity:.7} }
+    </style>
+  </defs>
+
+  <!-- Background space -->
+  <rect width="100%" height="100%" fill="url(#gNebula)"/>
+
+  <!-- Distant nebula cloud (soft blobs) -->
+  <g filter="url(#fSoft)" opacity="0.35">
+    <circle cx="420" cy="240" r="260" fill="#2dd4ff"/>
+    <circle cx="540" cy="360" r="200" fill="#7c3aed"/>
+    <circle cx="1480" cy="260" r="220" fill="#fb923c"/>
+    <circle cx="1320" cy="200" r="160" fill="#22d3ee"/>
+  </g>
+
+  <!-- Planets -->
+  <g opacity="0.6">
+    <circle cx="1640" cy="180" r="110" fill="url(#gPlanet1)"/>
+    <circle cx="260" cy="160" r="80" fill="url(#gPlanet2)"/>
+  </g>
+
+  <!-- Starfield (hand-placed for performance; varied sizes/opacities) -->
+  <g fill="#c8e9ff">
+    <circle class="twinkle-1" cx="120" cy="120" r="1.2" opacity="0.5"/>
+    <circle class="twinkle-2" cx="300" cy="90" r="1.6" opacity="0.3"/>
+    <circle class="twinkle-3" cx="520" cy="140" r="1.1" opacity="0.4"/>
+    <circle class="twinkle-1" cx="780" cy="80" r="1.4" opacity="0.45"/>
+    <circle class="twinkle-2" cx="1020" cy="130" r="1.2" opacity="0.35"/>
+    <circle class="twinkle-3" cx="1280" cy="90" r="1.0" opacity="0.4"/>
+    <circle class="twinkle-1" cx="1500" cy="70" r="1.6" opacity="0.5"/>
+    <circle class="twinkle-2" cx="1760" cy="140" r="1.2" opacity="0.3"/>
+
+    <circle class="twinkle-2" cx="180" cy="420" r="1.2" opacity="0.35"/>
+    <circle class="twinkle-3" cx="420" cy="520" r="1.0" opacity="0.4"/>
+    <circle class="twinkle-1" cx="700" cy="440" r="1.3" opacity="0.5"/>
+    <circle class="twinkle-2" cx="980" cy="480" r="1.1" opacity="0.35"/>
+    <circle class="twinkle-3" cx="1240" cy="420" r="1.0" opacity="0.4"/>
+    <circle class="twinkle-1" cx="1580" cy="500" r="1.3" opacity="0.45"/>
+    <circle class="twinkle-2" cx="1780" cy="460" r="1.1" opacity="0.35"/>
+
+    <circle class="twinkle-1" cx="260" cy="880" r="1.5" opacity="0.5"/>
+    <circle class="twinkle-2" cx="560" cy="920" r="1.1" opacity="0.35"/>
+    <circle class="twinkle-3" cx="840" cy="860" r="1.2" opacity="0.4"/>
+    <circle class="twinkle-1" cx="1100" cy="900" r="1.4" opacity="0.45"/>
+    <circle class="twinkle-2" cx="1380" cy="940" r="1.1" opacity="0.35"/>
+    <circle class="twinkle-3" cx="1680" cy="880" r="1.2" opacity="0.4"/>
+  </g>
+
+  <!-- Arena base (rounded octagon) -->
+  <!-- Outer glow plate -->
+  <g transform="translate(960,540)">
+    <!-- Octagon path generator (approx): -->
+    <path d="
+      M -520,-260
+      L -260,-520
+      L  260,-520
+      L  520,-260
+      L  520, 260
+      L  260, 520
+      L -260, 520
+      L -520, 260 Z"
+      fill="#0a1024" opacity="0.55" filter="url(#fSoft)"/>
+  </g>
+
+  <!-- Arena floor with hex grid -->
+  <g transform="translate(960,540)">
+    <clipPath id="clipArena">
+      <path d="
+        M -520,-260
+        L -260,-520
+        L  260,-520
+        L  520,-260
+        L  520, 260
+        L  260, 520
+        L -260, 520
+        L -520, 260 Z"/>
+    </clipPath>
+
+    <rect x="-520" y="-520" width="1040" height="1040" fill="url(#pHex)" clip-path="url(#clipArena)"/>
+
+    <!-- Center circle target -->
+    <circle cx="0" cy="0" r="120" fill="none" stroke="#30f0ff" stroke-opacity="0.7" stroke-width="2" filter="url(#fGlow)"/>
+    <circle cx="0" cy="0" r="4" fill="#30f0ff" filter="url(#fGlow)"/>
+
+    <!-- Crosshair lines -->
+    <g stroke="#30f0ff" stroke-opacity="0.35" stroke-width="2" filter="url(#fGlow)">
+      <line x1="-520" y1="0" x2="520" y2="0"/>
+      <line x1="0" y1="-520" x2="0" y2="520"/>
+    </g>
+
+    <!-- Arena neon border -->
+    <path d="
+      M -520,-260
+      L -260,-520
+      L  260,-520
+      L  520,-260
+      L  520, 260
+      L  260, 520
+      L -260, 520
+      L -520, 260 Z"
+      fill="none" stroke="#7cf9ff" stroke-width="6" filter="url(#fGlow)"/>
+
+    <!-- Rotating beacon ring (dashed) -->
+    <g class="spin-slow">
+      <circle r="360" fill="none" stroke="#7cf9ff" stroke-opacity="0.6" stroke-width="3" stroke-dasharray="8 24" filter="url(#fGlow)"/>
+    </g>
+
+    <!-- Spawn pads (N/E/S/W) -->
+    <g class="pulse">
+      <rect x="-60" y="-520" width="120" height="26" rx="8" fill="#00f5ff" opacity="0.55" filter="url(#fGlow)"/>
+      <rect x="394" y="-60" width="26" height="120" rx="8" fill="#00f5ff" opacity="0.55" filter="url(#fGlow)"/>
+      <rect x="-60" y="494" width="120" height="26" rx="8" fill="#00f5ff" opacity="0.55" filter="url(#fGlow)"/>
+      <rect x="-420" y="-60" width="26" height="120" rx="8" fill="#00f5ff" opacity="0.55" filter="url(#fGlow)"/>
+    </g>
+
+    <!-- Corner beacons -->
+    <g>
+      <circle cx="-420" cy="-420" r="6" fill="#00e7ff" filter="url(#fGlow)"/>
+      <circle cx="420"  cy="-420" r="6" fill="#00e7ff" filter="url(#fGlow)"/>
+      <circle cx="420"  cy="420"  r="6" fill="#00e7ff" filter="url(#fGlow)"/>
+      <circle cx="-420" cy="420"  r="6" fill="#00e7ff" filter="url(#fGlow)"/>
+    </g>
+  </g>
+
+  <!-- Subtle scanline overlay -->
+  <rect width="100%" height="100%" fill="url(#pScan)"/>
+
+  <!-- HUD label (optional; remove if you want pure background) -->
+  <g opacity="0.55" class="flicker">
+    <text x="50" y="1030" fill="#7cf9ff" font-family="Consolas, monospace" font-size="18" letter-spacing="2">
+      // ARENA: ORBITAL BAY-07  // STATUS: STANDBY  // SECURITY: LEVEL-2
+    </text>
+  </g>
+</svg>
